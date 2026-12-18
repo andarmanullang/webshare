@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Screen Share - Viewer</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div id="join-view" class="join-container">
+    <div class="card">
+      <div class="brand">
+        <div class="logo-dot"></div>
+        <h1>Web Screen Share</h1>
+      </div>
+      <p class="subtitle">
+        Lihat tampilan layar komputer lain langsung dari browser secara aman menggunakan Room ID &amp; PIN.
+      </p>
+
+      <form id="join-form" class="join-form">
+        <label for="room-input">Room ID</label>
+        <input
+          id="room-input"
+          type="text"
+          placeholder="contoh: ruang-kerja-01"
+          autocomplete="off"
+          required
+        />
+
+        <label for="pin-input">PIN Akses</label>
+        <input
+          id="pin-input"
+          type="password"
+          placeholder="Masukkan PIN 6 digit"
+          autocomplete="off"
+          required
+        />
+
+        <div id="error-banner" class="error-banner hidden"></div>
+
+        <button id="connect-btn" type="submit" class="btn-primary">
+          Mulai Tonton Layar
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div id="stage-view" class="stage-container hidden">
+    <header class="toolbar">
+      <div class="toolbar-left">
+        <span id="status-badge" class="badge badge-connecting">Menghubungkan...</span>
+        <span id="room-label" class="meta-text"></span>
+        <span id="stats-label" class="meta-text"></span>
+      </div>
+
+      <div class="toolbar-actions">
+        <button id="fit-btn" class="btn-tool" type="button" title="Ubah mode ukuran">
+          Sesuaikan Layar
+        </button>
+        <button id="pause-btn" class="btn-tool" type="button" title="Jeda tampilan lokal">
+          Jeda
+        </button>
+        <button id="snap-btn" class="btn-tool" type="button" title="Simpan tangkapan layar">
+          Screenshot
+        </button>
+        <button id="fullscreen-btn" class="btn-tool" type="button" title="Mode layar penuh">
+          Layar Penuh
+        </button>
+        <button id="leave-btn" class="btn-danger" type="button">
+          Keluar
+        </button>
+      </div>
+    </header>
+
+    <main id="viewport" class="viewport fit-mode">
+      <div id="waiting-overlay" class="waiting-overlay">
+        <div class="spinner"></div>
+        <p id="waiting-text">Menunggu frame layar dari host...</p>
+      </div>
+      <img id="screen-img" alt="Shared Screen" class="hidden" />
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
